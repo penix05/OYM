@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>On Your Mark サービスのご案内</title>
+<!--
+  教育機関向けサービス案内（資料ダウンロードで配布するPDF）の元データ。
+  1枚 = 960×540px。tools/service-guide/build-pdf.js で PDF に書き出す。
+  画像はサイトと同じ assets/images/ を参照する。
+  2026-12 版：「数字で見る」ページを削除し、教育機関向け詳細4ページの内容を反映。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&family=Caveat:wght@600&display=swap">
+<style>
+@page{size:960px 540px;margin:0}
+:root{
+  --ink:#28283c; --text:#3a3947; --paper:#fffdfa; --white:#fff; --line:#ece7ee;
+  --rose:#e8467c; --orange:#f0862f; --yellow:#f2c04c; --green:#2bb673; --blue:#2f7dd1; --purple:#7b5ea7;
+  --mist:#8b8898; --mist-bg:#f6f3f7;
+  --grad:linear-gradient(90deg,#e8467c,#f0862f,#f2c04c,#2bb673,#2f7dd1,#7b5ea7);
+  --serif:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;
+  --sans:"Zen Kaku Gothic New",sans-serif;
+  --num:"Barlow Semi Condensed","Zen Kaku Gothic New",sans-serif;
+  --script:"Caveat","Barlow Semi Condensed",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;font-size:10.5px;line-height:1.75}
+.slide{width:960px;height:540px;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;break-after:page;margin:0 auto}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.slide.mist{background:var(--mist-bg)}
+.slide::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.run{position:absolute;left:54px;right:54px;top:18px;font-family:var(--num);font-size:8px;letter-spacing:.28em;color:#c3bfcb}
+.foot{position:absolute;left:54px;right:54px;bottom:16px;display:flex;justify-content:space-between;font-size:7.5px;color:#b9b5c1;font-family:var(--num);letter-spacing:.06em}
+.body{position:absolute;left:54px;right:54px;top:40px;bottom:40px;display:flex;flex-direction:column}
+.head{border-top:1px solid var(--line);padding-top:6px;margin-bottom:12px}
+.eyebrow{font-family:var(--num);font-weight:600;font-size:9px;letter-spacing:.26em;color:var(--rose)}
+h2{font-family:var(--serif);font-weight:700;font-size:25px;color:var(--ink);line-height:1.35;margin-top:3px}
+h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--grad);margin-top:10px}
+.lead{font-size:10.5px;color:var(--text);max-width:780px}
+.lead b{color:var(--ink)}
+.note{font-size:8px;color:var(--mist);line-height:1.6}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(40,34,50,.04),0 6px 18px rgba(40,34,50,.05)}
+.pill{display:inline-block;font-family:var(--num);font-weight:600;font-size:8.5px;letter-spacing:.14em;color:#fff;padding:3px 11px;border-radius:999px}
+.k{font-family:var(--num);font-weight:600;font-size:8px;letter-spacing:.16em}
+.url{font-family:var(--num);font-size:9px;color:var(--mist);letter-spacing:.02em}
+
+/* cover */
+.cover{background:linear-gradient(160deg,#fffdfa 45%,#fdeef4 78%,#efe9f8)}
+.cover .logo{position:absolute;left:54px;top:70px;width:150px}
+.cover .script{position:absolute;left:56px;top:140px;font-family:var(--script);font-size:22px;color:var(--rose)}
+.cover h1{position:absolute;left:54px;top:172px;font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.42;color:var(--ink);letter-spacing:.02em}
+.cover h1 em{font-style:normal;color:var(--rose);border:1.5px solid var(--rose);padding:0 3px;border-radius:3px}
+.cover .tags{position:absolute;left:54px;top:284px;display:flex;gap:8px}
+.cover .tags span{font-size:9.5px;border:1px solid #d9d3dd;background:#fff;border-radius:999px;padding:4px 12px;color:var(--ink)}
+.cover .mv{position:absolute;right:-10px;top:150px;width:560px;height:330px;object-fit:cover;object-position:62% 55%;
+  mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.cover .co{position:absolute;left:54px;bottom:46px;right:54px;border-top:1px solid var(--line);padding-top:16px}
+.cover .co b{font-size:10.5px;color:var(--ink)}
+.cover .co p{font-size:8.5px;color:var(--mist);line-height:1.7}
+.cover .ed{position:absolute;right:54px;bottom:46px;font-family:var(--num);font-size:9px;letter-spacing:.16em;color:var(--mist)}
+
+/* toc */
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-top:40px}
+.toc .row{display:grid;grid-template-columns:34px 1fr auto 26px;align-items:baseline;gap:8px;border-bottom:1px dashed var(--line);padding:9px 0}
+.toc .n{font-family:var(--num);font-weight:600;font-size:15px;color:var(--rose)}
+.toc .t{font-size:11px;color:var(--ink);font-weight:500}
+.toc .e{font-family:var(--num);font-size:7.5px;letter-spacing:.14em;color:#b9b5c1}
+.toc .p{font-family:var(--num);font-size:10px;color:var(--mist);text-align:right}
+
+/* what we do diagram */
+.dia{position:relative;height:270px;margin-top:6px}
+.dia svg{position:absolute;inset:0}
+.node{position:absolute;width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(40,34,50,.08)}
+.node b{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.node span{font-family:var(--num);font-size:7px;letter-spacing:.2em;color:var(--mist)}
+.node.center{width:104px;height:104px;border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.node.center img{width:72px}
+.edge{position:absolute;font-size:8px;color:var(--mist);background:var(--paper);padding:0 4px}
+
+/* approach */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:10px;color:var(--ink)}
+.chips i{font-style:normal;font-family:var(--num);font-weight:600;color:var(--rose);margin-right:6px;border:1px solid var(--rose);border-radius:3px;padding:0 3px;font-size:9px}
+.cycle{display:grid;grid-template-columns:1fr 230px;margin-top:24px}
+.cycle .l{padding:20px 22px}
+.cycle .l b{font-family:var(--serif);font-size:13.5px;color:var(--ink);display:block;margin-bottom:6px}
+.cycle .r{border-left:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cycle .r .big{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--ink);line-height:1.2;margin:0}
+.cycle .r .big small{font-size:12px;margin-left:2px}
+.cycle .r p{font-size:8.5px;color:var(--mist);margin-top:4px;line-height:1.6}
+
+/* issues */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:20px}
+.checks div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:10.5px;color:var(--ink)}
+.checks div::before{content:"✓";color:var(--rose);font-weight:700;margin-right:8px}
+
+/* services 4 */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.four .card{padding:14px 14px 12px;border-top:3px solid var(--c);display:flex;flex-direction:column}
+.four .no{font-family:var(--num);font-weight:600;font-size:20px;color:#e4dfe8;line-height:1}
+.four .k{color:var(--mist);margin-top:4px}
+.four h3{font-family:var(--serif);font-size:13.5px;color:var(--ink);line-height:1.45;margin:3px 0 7px;min-height:39px}
+.four p{font-size:9px;line-height:1.75;flex:1}
+.four .url{margin-top:8px;font-size:8px;color:var(--c)}
+
+/* field pages */
+.fieldhead{display:flex;align-items:center;gap:10px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.svc .card{padding:10px 12px}
+.svc b{display:block;font-size:10.5px;color:var(--ink);margin-bottom:2px}
+.svc b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.svc p{font-size:8.6px;line-height:1.65;color:var(--text)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.feat > div{border-radius:10px;padding:10px 13px;background:color-mix(in srgb,var(--c) 7%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.feat .k{color:var(--c)}
+.feat b{display:block;font-family:var(--serif);font-size:11.5px;color:var(--ink);margin:1px 0 2px}
+.feat p{font-size:8.6px;line-height:1.65}
+.sub{font-family:var(--serif);font-size:13px;color:var(--ink);margin:12px 0 8px;font-weight:700}
+.sub small{font-family:var(--num);font-size:8px;letter-spacing:.18em;color:var(--mist);margin-left:8px;font-weight:500}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.why .card{padding:12px 14px}
+.why .k{color:var(--rose)}
+.why b{display:block;font-family:var(--serif);font-size:12px;color:var(--ink);margin:2px 0 4px}
+.why p{font-size:8.8px;line-height:1.7}
+.cafe{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:9px 12px;margin-top:10px}
+.cafe img{width:96px;height:52px;object-fit:cover;border-radius:6px}
+.cafe b{font-size:10.5px;color:var(--ink)}
+.cafe p{font-size:8.8px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:22px}
+.flow .card{padding:11px 10px;min-height:150px}
+.flow .pill{background:var(--rose);font-size:7.5px;padding:2px 8px}
+.flow .card:last-child .pill{background:var(--blue)}
+.flow b{display:block;font-size:10.5px;color:var(--ink);margin:7px 0 5px;line-height:1.45;min-height:30px}
+.flow p{font-size:8.4px;line-height:1.7}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.faq .card{padding:7px 14px;display:grid;grid-template-columns:16px 1fr;column-gap:6px;row-gap:1px}
+.faq .q,.faq .a{font-family:var(--num);font-weight:600;font-size:11px;line-height:1.45}
+.faq .q{color:var(--rose)} .faq .a{color:var(--blue)}
+.faq .qt{font-size:10.3px;font-weight:700;color:var(--ink);line-height:1.5}
+.faq .at{font-size:8.7px;line-height:1.6}
+
+/* value */
+.mv-box{margin-top:14px;border:2px solid transparent;border-radius:12px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;padding:14px 20px;text-align:center}
+.mv-box .s{font-family:var(--script);font-size:17px;color:var(--rose);line-height:1}
+.mv-box .m{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:4px 0 10px}
+.mv-box hr{border:0;border-top:1px solid var(--line);margin:0 120px 10px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.vals .card{padding:11px 14px}
+.vals .k{color:var(--rose)}
+.vals b{display:block;font-family:var(--serif);font-size:12px;color:var(--ink);margin:2px 0 3px}
+.vals p{font-size:8.6px;line-height:1.7}
+
+/* company */
+.co-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:4px}
+table{border-collapse:collapse;width:100%}
+.co-table{padding:4px 14px}
+.co-table th{width:74px;text-align:left;font-weight:500;color:var(--mist);font-size:8.8px;padding:6px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.co-table td{font-size:9px;color:var(--ink);padding:6px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.co-table tr:last-child th,.co-table tr:last-child td{border-bottom:0}
+.hist{padding:10px 14px}
+.hist .k{color:var(--mist)}
+.hist div{display:grid;grid-template-columns:54px 1fr;font-size:9px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.hist div:last-child{border-bottom:0}
+.hist span{font-family:var(--num);font-weight:600;color:var(--rose)}
+.msg{padding:10px 14px;margin-top:10px}
+.msg .k{color:var(--mist)}
+.msg p{font-size:9px;color:var(--ink)}
+.msg .s{font-family:var(--script);font-size:16px;color:var(--rose);line-height:1.2;margin:2px 0}
+
+/* closing */
+.closing{background:linear-gradient(180deg,#fffdfa 30%,#fdeef4 80%,#efe9f8)}
+.closing .c{position:absolute;left:54px;right:54px;top:46px;text-align:center}
+.closing .c img.logo{width:120px}
+.closing h2{font-size:27px;margin-top:6px}
+.closing h2::after{margin:12px auto 0}
+.closing .lead{margin:12px auto 0;text-align:center}
+.cta-row{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center;max-width:560px;margin:16px auto 0;padding:14px 18px;text-align:left}
+.cta-row img{width:118px;height:118px;display:block}
+.cta-row b{font-family:var(--serif);font-size:14px;color:var(--ink);display:block}
+.cta-row .u{font-family:var(--num);font-size:12.5px;color:var(--rose);font-weight:600;letter-spacing:.02em;margin:4px 0 6px}
+.cta-row p{font-size:8.8px;line-height:1.7}
+.contact3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:740px;margin:14px auto 0;text-align:left}
+.contact3 .card{padding:10px 14px}
+.contact3 .k{color:var(--mist)}
+.contact3 p{font-size:9.2px;color:var(--ink);line-height:1.7}
+.closing .bottom{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:8px;color:var(--mist)}
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="slide cover">
+  <img class="mv" src="../../assets/images/main-visual.webp" alt="">
+  <img class="logo" src="../../assets/images/logo-hero.webp" alt="On Your Mark!">
+  <p class="script">On your mark, get set, go!</p>
+  <h1>就職に強く、<br>選ばれ続ける<em>専門学校</em>へ。</h1>
+  <div class="tags"><span>サービスのご案内</span><span>教育機関の皆さまへ</span></div>
+  <div class="co">
+    <b>株式会社On Your Mark</b>
+    <p>専門学校の就職支援を中心に、キャリア教育・企業連携・学校行事・研修旅行まで。<br>学校の魅力と競争力を高める総合支援会社です。</p>
+  </div>
+  <p class="ed">2026.12</p>
+</section>
+
+<!-- 2 目次 -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">CONTENTS</p><h2>目次</h2></div>
+    <div class="toc">
+      <div>
+        <div class="row"><span class="n">01</span><span class="t">私たちについて</span><span class="e">WHAT WE DO</span><span class="p">03</span></div>
+        <div class="row"><span class="n">02</span><span class="t">就職実績は、学校の未来につながる</span><span class="e">OUR APPROACH</span><span class="p">04</span></div>
+        <div class="row"><span class="n">03</span><span class="t">こんなお悩みは、ありませんか</span><span class="e">ISSUES</span><span class="p">05</span></div>
+        <div class="row"><span class="n">04</span><span class="t">4つの支援領域</span><span class="e">SERVICES</span><span class="p">06</span></div>
+        <div class="row"><span class="n">05</span><span class="t">各領域の支援内容</span><span class="e">SERVICE DETAIL</span><span class="p">07</span></div>
+      </div>
+      <div>
+        <div class="row"><span class="n">06</span><span class="t">On Your Markが選ばれる理由</span><span class="e">WHY OYM</span><span class="p">11</span></div>
+        <div class="row"><span class="n">07</span><span class="t">ご相談から導入までの流れ</span><span class="e">FLOW</span><span class="p">12</span></div>
+        <div class="row"><span class="n">08</span><span class="t">よくあるご質問</span><span class="e">FAQ</span><span class="p">13</span></div>
+        <div class="row"><span class="n">09</span><span class="t">私たちの想い／会社概要</span><span class="e">MISSION &amp; COMPANY</span><span class="p">14</span></div>
+        <div class="row"><span class="n">10</span><span class="t">お問い合わせ</span><span class="e">CONTACT</span><span class="p">16</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>02</span></div>
+</section>
+
+<!-- 3 私たちについて -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">WHAT WE DO</p><h2>On Your Markは、専門学校のための就職支援会社です。</h2></div>
+    <p class="lead">私たちの中心事業は、専門学校に特化した就職支援・新卒紹介です。求人を紹介して終わりではなく、<b>「就職に強い学校」という学校の魅力そのものを、先生方と一緒につくっていく</b>ことが私たちの仕事です。就職支援を起点に、キャリア教育、学校行事、研修・旅行までを一体でお手伝いします。学校が抱えるお悩みに、必要なところから伴走します。</p>
+    <div class="dia">
+      <svg viewBox="0 0 852 270" width="852" height="270">
+        <path d="M168 66 L380 104" stroke="#e8467c" stroke-width="1.6" fill="none"/>
+        <path d="M684 66 L472 104" stroke="#2f7dd1" stroke-width="1.6" fill="none"/>
+        <path d="M426 178 L426 196" stroke="#2bb673" stroke-width="1.6" fill="none"/>
+        <path d="M150 112 Q 220 250 380 238" stroke="#f3b8cd" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+        <path d="M702 112 Q 632 250 472 238" stroke="#b9cdee" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+      </svg>
+      <div class="node" style="left:104px;top:16px"><b>学校</b><span>SCHOOL</span></div>
+      <div class="node" style="left:656px;top:16px"><b>企業</b><span>COMPANY</span></div>
+      <div class="node center" style="left:374px;top:72px"><img src="../../assets/images/logo.webp" alt="OYM"><span>OYM</span></div>
+      <div class="node" style="left:380px;top:190px;width:92px;height:76px;border-radius:40px"><b>学生</b><span>STUDENT</span></div>
+      <span class="edge" style="left:226px;top:74px">求人開拓・連携授業</span>
+      <span class="edge" style="left:548px;top:74px">学生の紹介・採用</span>
+    </div>
+    <p class="lead" style="text-align:center;margin-top:2px">三者がつながることで、学生に合う企業との出会いが増え、<b>学校の就職実績と企業の採用の両方が良くなっていきます。</b></p>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>03</span></div>
+</section>
+
+<!-- 4 アプローチ -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">OUR APPROACH</p><h2>就職実績は、学校の未来につながる</h2></div>
+    <p class="lead">就職実績を高めることは、学生の未来を支えるだけではありません。学校にとっての次の価値につながります。</p>
+    <div class="chips">
+      <span><i>01</i>学生や保護者から選ばれる理由になる</span>
+      <span><i>02</i>学校の魅力と競争力が高まる</span>
+      <span><i>03</i>入学希望者の増加につながる</span>
+      <span><i>04</i>企業とのつながりが強くなる</span>
+      <span><i>05</i>在校生・卒業生の満足度が高まる</span>
+      <span><i>06</i>少子化のなかでも選ばれ続ける学校づくりにつながる</span>
+    </div>
+    <div class="card cycle">
+      <div class="l">
+        <b>就職支援は、学校経営の好循環をつくる起点です。</b>
+        <p>少子化が進むなか、専門学校が選ばれ続けるためには「就職に強い」ことが大きな力になります。一方で、教職員の皆さまだけで学生全員の就職活動を支えるのは、簡単ではありません。On Your Markは、学校の就職支援体制の一員として伴走します。</p>
+      </div>
+      <div class="r">
+        <p class="k" style="color:var(--mist);margin:0 0 4px">AREA</p>
+        <p class="big">首都圏<small>を中心に</small></p>
+        <p>東京・神奈川・千葉・埼玉を中心に、<br>全国の専門学校からのご相談に対応</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>04</span></div>
+</section>
+
+<!-- 5 お悩み -->
+<section class="slide mist">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">ISSUES</p><h2>こんなお悩みは、ありませんか。</h2></div>
+    <p class="lead">ひとつでも当てはまれば、ご相談ください。すべてを一括でお任せいただく必要はありません。一部の業務からのご相談も承っています。</p>
+    <div class="checks">
+      <div>学生の就職活動がなかなか進まない</div>
+      <div>教職員だけでは学生全員をフォローしきれない</div>
+      <div>求人企業を増やしたい</div>
+      <div>企業とのつながりを強化したい</div>
+      <div>就職対策授業を充実させたい</div>
+      <div>就職率や入社率を改善したい</div>
+      <div>学生や保護者への説明を強化したい</div>
+      <div>学校の魅力や競争力を高めたい</div>
+      <div>学生募集につながる特徴をつくりたい</div>
+      <div>学校行事や研修の企画・運営を任せたい</div>
+    </div>
+    <p class="note" style="margin-top:14px">理事長・校長など学校経営に関わる方から、就職担当・キャリアセンターの方、学科長・担任の先生、広報・学生募集のご担当まで、どの立場の方からのご相談も承ります。※ 大学・その他の教育機関についてもご相談ください。</p>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>05</span></div>
+</section>
+
+<!-- 6 4つの支援領域 -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">SERVICES</p><h2>就職支援を中心とした、4つの支援領域</h2></div>
+    <p class="lead">中心にあるのは就職支援。そこにキャリア教育・企業連携、学校行事、研修・旅行を組み合わせ、学校生活のスタートからゴールまでを支えます。学校の体制や課題に合わせて、必要な領域を組み合わせてご提案します。</p>
+    <div class="four">
+      <div class="card" style="--c:var(--rose)"><span class="no">01</span><span class="k">CORE SERVICE</span><h3>就職・採用支援</h3><p>学生一人ひとりとの面談、求人開拓、企業とのマッチング、選考の調整、入社までのフォロー。学校の就職支援体制の一員として伴走します。</p><span class="url">oym.co.jp/school-job.html</span></div>
+      <div class="card" style="--c:var(--orange)"><span class="no">02</span><span class="k">CAREER EDUCATION</span><h3>キャリア教育・<br>就職対策授業</h3><p>カリキュラムや学事日程に合わせて授業を設計し、弊社の講師が担当します。1コマの講座から、通年のカリキュラムまで。</p><span class="url">oym.co.jp/school-career.html</span></div>
+      <div class="card" style="--c:var(--green)"><span class="no">03</span><span class="k">SCHOOL EVENTS</span><h3>運動会・体育祭・<br>学校行事</h3><p>会場探しから当日の運営まで、行事の裏方をお引き受けします。これから始める学校にも、すでに実施している学校にも。</p><span class="url">oym.co.jp/school-event.html</span></div>
+      <div class="card" style="--c:var(--blue)"><span class="no">04</span><span class="k">TRAINING &amp; TRAVEL</span><h3>研修旅行・<br>学校旅行</h3><p>国内・海外研修、修学旅行、校外学習、企業見学、合宿。専門分野の学びや就職につながる行程を設計し、手配まで行います。</p><span class="url">oym.co.jp/school-travel.html</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">※ すべてを一括でお任せいただく必要はありません。「まずは求人開拓だけ」「就職対策授業だけ」といったご相談も歓迎です。各領域の詳しい内容は、上記のWebページでもご覧いただけます。</p>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>06</span></div>
+</section>
+
+<!-- 7 FIELD 1 就職・採用支援 -->
+<section class="slide" style="--c:var(--rose)">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><span class="pill" style="background:var(--rose)">FIELD 1 ／ CORE SERVICE</span><h2>就職・採用支援</h2></div>
+    <p class="lead">個別面談から、内定のあとまで。学生一人ひとりとの面談、求人の開拓、企業とのマッチング、選考の調整、入社までのフォローを、学校の就職支援体制の一員として行います。<b>「求人開拓だけ」「面談だけ」といった一部のご相談からでも始められます。</b></p>
+    <p class="sub">お引き受けできること<small>SERVICE</small></p>
+    <div class="svc">
+      <div class="card"><b>学生との個別面談</b><p>希望や適性を聞き取り、進路の方向を一緒に整理します。考えが固まるまで、回数を重ねて伴走します。</p></div>
+      <div class="card"><b>求人開拓・企業とのマッチング</b><p>学科の専門と学生の希望に合う企業を開拓し、求人をお預かりします。学校限定での公開もご相談いただけます。</p></div>
+      <div class="card"><b>応募書類の支援</b><p>履歴書、エントリーシート、ポートフォリオ。書き方だけでなく、伝えたいことの整理から支援します。</p></div>
+      <div class="card"><b>面接対策</b><p>模擬面接、受け答えの整理、企業ごとの準備。面接に不安のある学生ほど、回数をかけて準備します。</p></div>
+      <div class="card"><b>選考状況の管理・調整</b><p>応募先と選考の進み具合を整理し、学校と共有します。企業との日程調整も間に立って行います。</p></div>
+      <div class="card"><b>内定承諾から入社までのフォロー</b><p>内定後の不安や迷いを聞き取り、入社まで連絡を続けます。辞退の兆しがあれば、学校と早めに共有します。</p></div>
+    </div>
+    <p class="sub">外に出すと、何が変わるか<small>FEATURES</small></p>
+    <div class="feat">
+      <div><span class="k">TEAM</span><b>面談の回数を、増やせます</b><p>学生1名に複数の担当者がつきます。動き出しの遅い学生にも、声をかける余裕が生まれます。</p></div>
+      <div><span class="k">FIELD</span><b>学科ごとに、求人を開拓します</b><p>求人票の数ではなく、学生が行きたいと思える求人を増やすことを目指します。</p></div>
+      <div><span class="k">FOLLOW</span><b>内定のあとも、連絡が続きます</b><p>内定承諾から入社までのあいだ、学生と連絡を取り続け、不安を早めに拾います。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>07</span></div>
+</section>
+
+<!-- 8 FIELD 2 キャリア教育 -->
+<section class="slide" style="--c:var(--orange)">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><span class="pill" style="background:var(--orange)">FIELD 2 ／ CAREER EDUCATION</span><h2>キャリア教育・就職対策授業</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 250px;gap:16px">
+      <div>
+        <p class="lead">就職対策の授業を、外部の講師が担当します。カリキュラムや学事日程に合わせて授業を設計し、先生方と役割分担しながら、<b>単発の講座から通年のカリキュラムまで</b>お引き受けします。</p>
+        <div class="svc" style="grid-template-columns:1fr 1fr;margin-top:10px">
+          <div class="card"><b>就職活動の基礎講座</b><p>流れ、スケジュール、準備すべきこと。動き出しが遅い学年への導入に。</p></div>
+          <div class="card"><b>自己分析・業界職種研究</b><p>学んできたことを、どんな仕事につなげられるか。学科の専門に沿って。</p></div>
+          <div class="card"><b>応募書類の講座</b><p>履歴書、エントリーシート、ポートフォリオ。伝えたいことの整理から。</p></div>
+          <div class="card"><b>面接対策授業</b><p>模擬面接、グループワーク、受け答えの組み立て。クラス単位でも実施。</p></div>
+          <div class="card"><b>社会人基礎力講座</b><p>挨拶、報告、時間の使い方。就職後につまずきやすい部分を在学中に。</p></div>
+          <div class="card"><b>企業連携授業・インターンシップ支援</b><p>企業を招いた授業、企業課題型プログラム、受け入れ先の開拓と事前事後の指導。</p></div>
+        </div>
+      </div>
+      <div>
+        <img src="../../assets/images/whiteboard.webp" alt="" style="width:250px;height:126px;object-fit:cover;border-radius:10px;display:block">
+        <div class="feat" style="grid-template-columns:1fr;gap:7px;margin-top:9px">
+          <div><b>実際の選考を見ている講師が話します</b><p>学生の面談と企業とのやり取りを日々担当するスタッフが、今年の選考の様子をそのまま授業で伝えます。</p></div>
+          <div><b>授業のあと、個別の相談につなげられます</b><p>就職支援とあわせてご依頼いただくと、気になる学生の面談につなげられます。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>08</span></div>
+</section>
+
+<!-- 9 FIELD 3 学校行事 -->
+<section class="slide" style="--c:var(--green)">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><span class="pill" style="background:var(--green)">FIELD 3 ／ SCHOOL EVENTS</span><h2>運動会・体育祭・学校行事</h2></div>
+    <p class="lead">会場探しから当日まで、行事の裏方をお引き受けします。行事は、学生同士の交流と学校への愛着を育む大切な機会です。<b>表に立つのは学生で、私たちは後ろで支えます。</b>行事の担当の先生が授業外に使っていた時間を取り戻せます。</p>
+    <div class="feat" style="grid-template-columns:1fr 1fr;margin-top:10px">
+      <div><span class="k">ENTRY 1</span><b>これから行事を始めたい学校</b><p>何人規模で、いつ、何のためにやるのかを一緒に整理し、会場の候補探し、下見、見積りから進めます。実施した経験がなくても構いません。</p></div>
+      <div><span class="k">ENTRY 2</span><b>すでに行事を実施している学校</b><p>企画書づくり、会場との交渉、備品の手配、当日の進行など、時間のかかる工程だけを引き取ります。企画だけ・運営だけでも承ります。</p></div>
+    </div>
+    <p class="sub">お引き受けできること<small>SERVICE</small></p>
+    <div class="svc">
+      <div class="card"><b>会場探し・手配・当日運営</b><p>条件の整理、候補の提示、下見と見積り、当日のスタッフ配置まで。</p></div>
+      <div class="card"><b>学園祭・文化祭</b><p>企画の立案、出展の調整、当日の進行。実行委員の相談役と裏方に回ります。</p></div>
+      <div class="card"><b>体育祭・運動会・スポーツ大会</b><p>競技の設計、用具の手配、進行と審判。学科やクラスを越えて混ざる仕掛けを。</p></div>
+      <div class="card"><b>新入生歓迎行事・オリエンテーション</b><p>入学直後の関係づくり。話す相手ができるところまでを目的に設計します。</p></div>
+      <div class="card"><b>クラス交流・チームビルディング</b><p>半日から実施できるプログラム。学年の途中のクラスにも使われます。</p></div>
+      <div class="card"><b>卒業イベント・同窓会</b><p>卒業前の締めくくりと、卒業後のつながりづくり。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>09</span></div>
+</section>
+
+<!-- 10 FIELD 4 研修旅行 -->
+<section class="slide" style="--c:var(--blue)">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><span class="pill" style="background:var(--blue)">FIELD 4 ／ TRAINING &amp; TRAVEL</span><h2>研修旅行・学校旅行</h2></div>
+    <p class="lead">学びや就職につながる旅行をご提案します。学科で何を学んでいて、この旅行で何を持ち帰ってほしいのか。<b>そこが決まれば、訪問先も行程も決まります。</b>行程の設計から手配、当日の運営まで。手配だけのご依頼も承ります。</p>
+    <p class="sub">お引き受けできること<small>SERVICE</small></p>
+    <div class="svc">
+      <div class="card"><b>国内研修・海外研修</b><p>専門分野に関わる施設や企業を組み込んだ行程。学びの目的から逆算して行き先を選びます。</p></div>
+      <div class="card"><b>修学旅行・卒業旅行</b><p>学校生活の節目となる旅行。学年の状況やご予算に合わせて組み立てます。</p></div>
+      <div class="card"><b>校外学習・企業見学・施設見学</b><p>日帰りから実施できます。授業と接続させ、学んだことを確かめる場にします。</p></div>
+      <div class="card"><b>業界研修・合宿・ゼミ旅行</b><p>学科単位、ゼミ単位の少人数でも承ります。実習や制作と組み合わせた行程も。</p></div>
+      <div class="card"><b>新入生研修</b><p>入学直後の関係づくりを目的とした行程。交流のプログラムと組み合わせられます。</p></div>
+      <div class="card"><b>就職活動と組み合わせた企業訪問</b><p>採用でお付き合いのある企業とのつながりを活かし、見学から選考への導線をつくることもできます。</p></div>
+    </div>
+    <p class="sub">就職支援の会社が手配すると<small>FEATURES</small></p>
+    <div class="feat">
+      <div><b>専門分野に合わせて、行き先を決めます</b><p>観光の行程に見学を足すのではなく、学びを軸に組み立てます。</p></div>
+      <div><b>企業とのつながりを活かせます</b><p>見学の受け入れ先として、ご相談できる場合があります。受け入れの可否は企業の状況と時期によります。</p></div>
+      <div><b>旅行業の登録を受けて手配します</b><p>東京都知事登録旅行業 第3-7971号にもとづいてお取扱いします。</p></div>
+    </div>
+    <p class="note" style="margin-top:7px">※ 旅行業約款・取引条件説明書面は、Webサイト（oym.co.jp/travel-terms.html）に掲載しています。ご契約前にご確認ください。</p>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>10</span></div>
+</section>
+
+<!-- 11 選ばれる理由 -->
+<section class="slide mist">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">WHY OYM</p><h2>On Your Markが選ばれる理由</h2></div>
+    <div class="why">
+      <div class="card"><span class="k">REASON 01</span><b>専門学校に特化している</b><p>専門学校の学事日程、学科ごとの専門性、就職活動の進み方を前提にした支援を行います。学校の就職支援の現場に合わせて動けることが、私たちの強みです。</p></div>
+      <div class="card"><span class="k">REASON 02</span><b>学生1名に、複数の担当者</b><p>面談・求人提案・選考対策を複数の担当者で分担しながら支えます。担当者一人では見落としがちな変化にも、チームで気づける体制です。</p></div>
+      <div class="card"><span class="k">REASON 03</span><b>学校・学生・保護者・企業をつなぐ</b><p>学生本人だけでなく、学校の先生方、保護者、企業とも連携しながら就職活動を進めます。選考状況は定期的に学校と共有します。</p></div>
+      <div class="card"><span class="k">REASON 04</span><b>紹介して終わりにしない</b><p>内定が出たら終わり、ではありません。内定承諾の意思決定から入社までのフォローを行い、入社後のミスマッチを減らすことまでを支援の範囲と考えています。</p></div>
+      <div class="card"><span class="k">REASON 05</span><b>授業・行事・旅行まで一体で支援</b><p>就職対策授業、企業連携プログラム、学校行事、研修・旅行までを一体でお手伝いできるため、学校生活全体を通じたキャリア支援と学校の魅力づくりが可能です。</p></div>
+      <div class="card"><span class="k">REASON 06</span><b>一部の業務からでも相談できる</b><p>「まずは求人開拓だけ」「就職対策授業だけ」といったご相談も歓迎です。学校の体制や課題に合わせて、必要なところから支援を始められます。</p></div>
+    </div>
+    <div class="card cafe">
+      <img src="../../assets/images/famfam-cafe.webp" alt="">
+      <div><b>就活Cafe!!　代官山「Spice&amp;Cafe FamFam」</b><p>カフェで開催する参加無料の就活相談会。専任アドバイザーが学生のお悩みに伴走します。オンライン相談も可能です。学生の皆さんにご案内いただけます。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>11</span></div>
+</section>
+
+<!-- 12 流れ -->
+<section class="slide mist">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">FLOW</p><h2>ご相談から導入までの流れ</h2></div>
+    <p class="lead">お問い合わせから支援開始、そして翌年度へ。各ステップで学校のご負担を最小限にしながら、就職支援体制を一緒につくっていきます。まずは一部の業務からのご相談も歓迎です。</p>
+    <div class="flow">
+      <div class="card"><span class="pill">STEP 1</span><b>お問い合わせ・<br>ご相談</b><p>フォームからご連絡ください。訪問・オンラインのどちらでも対応します。費用は発生しません。</p></div>
+      <div class="card"><span class="pill">STEP 2</span><b>ヒアリング</b><p>学校の課題、現在の就職支援体制、学事日程、学科ごとの就職状況を詳しくお聞きします。</p></div>
+      <div class="card"><span class="pill">STEP 3</span><b>支援内容の設計と<br>ご提案</b><p>支援の範囲・体制・進め方・年間スケジュールを設計し、費用とあわせてご提案します。</p></div>
+      <div class="card"><span class="pill">STEP 4</span><b>役割分担と<br>運用準備</b><p>役割分担・連絡体制・情報共有の方法、個人情報の取扱いを取り決め、準備を整えます。</p></div>
+      <div class="card"><span class="pill">STEP 5</span><b>支援開始</b><p>個別面談・求人提案・選考対策、就職対策授業、企業連携、学校行事などを開始します。</p></div>
+      <div class="card"><span class="pill">STEP 6</span><b>進捗共有と改善</b><p>選考状況や面談内容、授業の様子を定期的に学校へ共有・報告し、随時調整します。</p></div>
+      <div class="card"><span class="pill">STEP 7</span><b>振り返り・<br>次年度へ</b><p>年度末に内定率・入社率・学生満足度などを一緒に振り返り、翌年度の設計につなげます。</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">※ 進め方・期間・体制は、学校の状況に合わせて調整します。単年度・一部業務のみのご依頼にも対応します。年度の途中からのご相談も承ります。</p>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>12</span></div>
+</section>
+
+<!-- 13 FAQ -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div>
+    <div class="faq">
+      <div class="card"><span class="q">Q</span><span class="qt">一部の業務だけをお願いすることはできますか。</span><span class="a">A</span><span class="at">はい、可能です。「求人開拓だけ」「就職対策授業だけ」「学校行事だけ」といったご相談も承っています。学校の体制で足りていないところから始められます。</span></div>
+      <div class="card"><span class="q">Q</span><span class="qt">学校の就職担当の業務と、どのように役割分担するのですか。</span><span class="a">A</span><span class="at">ヒアリングで現在の体制をお聞きし、役割分担を決めてから始めます。選考状況は定期的に共有し、学校として学生の状況を把握できる状態を保ちます。どの学生をどの企業にお勧めするかは、先生方と相談しながら決めます。</span></div>
+      <div class="card"><span class="q">Q</span><span class="qt">どのような学科・分野に対応できますか。</span><span class="a">A</span><span class="at">分野は問いません。IT、デザイン、調理、医療・福祉、自動車、ビジネスなど、学科の専門性に合わせて求人企業を開拓し、支援内容を設計します。まずは学科構成をお聞かせください。</span></div>
+      <div class="card"><span class="q">Q</span><span class="qt">就職率は上がりますか。</span><span class="a">A</span><span class="at">学生の状況や学科、求人の動向によって変わるため、数字をお約束することはできません。私たちができるのは、面談の回数を増やし、学生の希望に合う求人を増やし、内定後の辞退を減らすことです。その積み重ねが結果につながると考えています。</span></div>
+      <div class="card"><span class="q">Q</span><span class="qt">費用はどのくらいかかりますか。</span><span class="a">A</span><span class="at">支援の内容・規模によって異なるため、ヒアリングのうえ個別にお見積りします。ご予算の枠をお聞かせいただければ、その範囲でできる内容をご提案します。</span></div>
+      <div class="card"><span class="q">Q</span><span class="qt">年度の途中からでも相談できますか。</span><span class="a">A</span><span class="at">はい、ご相談ください。学事日程と就職活動の進み具合に合わせて、いま必要な支援からご提案します。</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>13</span></div>
+</section>
+
+<!-- 14 想い -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">OUR VALUE</p><h2>Pride of Starter ── 走り出すすべての人へ</h2></div>
+    <p class="lead">送り出すだけじゃない。見守るだけでもない。信じて送り出す。“Pride of Starter” ── 私たちは、誇りを持ってスタートラインに立ち合う「スターター」です。</p>
+    <div class="mv-box">
+      <p class="s">Mission</p>
+      <p class="m">走り出すすべての人に、スタートラインに立つ勇気と誇りを。</p>
+      <hr>
+      <p class="s">Vision</p>
+      <p class="m" style="margin-bottom:0">人生には、いくつものスタートラインがある。<br>その一歩に、あたたかなまなざしとエールがある社会をつくる。</p>
+    </div>
+    <div class="vals">
+      <div class="card"><span class="k">01 RESPECT EVERY CHALLENGE</span><b>すべての挑戦に敬意を</b><p>大きな決断も、小さな一歩も、かけがえのない挑戦。勇気をもってスタートラインに立つことは、それだけで尊い。私たちは、その覚悟に向き合います。</p></div>
+      <div class="card"><span class="k">02 RUN YOUR WAY</span><b>その人らしい走り方を信じる</b><p>まっすぐじゃなくても、遠回りしても、立ち止まってもいい。正解や平均点ではなく、「その人らしさ」こそポテンシャル。私たちは、その可能性を信じます。</p></div>
+      <div class="card"><span class="k">03 BE A STARTER</span><b>送り出す力を</b><p>スタートラインは、これまでの自分と、新しい自分の境界線。私たちは、その一歩に火を灯し、歴史が動く瞬間にGOを出す“スターター”でありたい。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>14</span></div>
+</section>
+
+<!-- 15 会社概要 -->
+<section class="slide">
+  <p class="run">ON YOUR MARK ／ SERVICE GUIDE</p>
+  <div class="body">
+    <div class="head"><p class="eyebrow">COMPANY</p><h2>会社概要</h2></div>
+    <div class="co-grid">
+      <div class="card co-table">
+        <table>
+          <tr><th>会社名</th><td>株式会社On Your Mark（オンユアマーク）</td></tr>
+          <tr><th>設立</th><td>2019年5月</td></tr>
+          <tr><th>代表者</th><td>代表取締役　米司 隆明</td></tr>
+          <tr><th>資本金</th><td>2,000万円</td></tr>
+          <tr><th>所在地</th><td>〒150-0034　東京都渋谷区代官山町9-10 SodaCCo 3F</td></tr>
+          <tr><th>電話 / FAX</th><td>TEL：03-6455-3217　/　FAX：03-6455-3218</td></tr>
+          <tr><th>事業内容</th><td>有料職業紹介事業（新卒紹介）／労働者派遣事業／キャリア教育・就職対策授業の企画・運営／企業と学校の連携プログラムの企画・運営／学校行事の企画・運営／国内・海外研修旅行等の企画・手配</td></tr>
+          <tr><th>許認可</th><td>労働者派遣事業許可番号　派13-314191<br>有料職業紹介事業許可番号　13-ユ-310998<br>東京都知事登録旅行業　第3-7971号</td></tr>
+          <tr><th>関連グループ</th><td>株式会社運動会屋</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card hist">
+          <p class="k">HISTORY</p>
+          <div><span>2019.05</span>株式会社カレハスを設立</div>
+          <div><span>2019.08</span>有料職業紹介事業・労働者派遣事業の許可を取得</div>
+          <div><span>2020.04</span>第3種旅行業を登録（東京都知事登録旅行業 第3-7971号）</div>
+          <div><span>2024.05</span>株式会社On Your Markへ社名変更</div>
+        </div>
+        <div class="card msg">
+          <p class="k">CORPORATE MESSAGE</p>
+          <p>もう、迷わない。ここが私のスタートライン。</p>
+          <p class="s">On Your Mark</p>
+          <p>この一瞬に携われること、それが私たちの誇りです。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 株式会社On Your Mark</span><span>15</span></div>
+</section>
+
+<!-- 16 お問い合わせ -->
+<section class="slide closing">
+  <div class="c">
+    <img class="logo" src="../../assets/images/logo-hero.webp" alt="On Your Mark!">
+    <h2>就職に強い学校づくり、<br>一緒に始めませんか。</h2>
+    <p class="lead">「まずは話を聞いてみたい」「一部の業務だけ相談したい」でも構いません。学校の課題に合わせて、できることをご提案します。ご相談は無料です。</p>
+    <div class="card cta-row">
+      <img src="qr-contact.svg" alt="お問い合わせフォームのQRコード">
+      <div>
+        <b>お問い合わせフォーム</b>
+        <p class="u">oym.co.jp/contact.html</p>
+        <p>スマートフォンでQRコードを読み取ると、教育機関向けのお問い合わせフォームが開きます。訪問・オンラインのどちらでも対応します。</p>
+      </div>
+    </div>
+    <div class="contact3">
+      <div class="card"><p class="k">COMPANY</p><p>株式会社On Your Mark<br>〒150-0034<br>東京都渋谷区代官山町9-10 SodaCCo 3F</p></div>
+      <div class="card"><p class="k">CONTACT</p><p>TEL：03-6455-3217<br>FAX：03-6455-3218</p></div>
+      <div class="card"><p class="k">WEB</p><p>oym.co.jp<br>教育機関向けサービス：<br>oym.co.jp/service-school.html</p></div>
+    </div>
+  </div>
+  <p class="bottom">企業の採用ご担当者さま・学生の方へのサービスについては、Webサイトの各ページをご覧ください。　｜　2026年12月版</p>
+</section>
+
+</body>
+</html>
